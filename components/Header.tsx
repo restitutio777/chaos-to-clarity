@@ -1,0 +1,103 @@
+"use client";
+
+import Link from "next/link";
+import { useState } from "react";
+
+const navLinks = [
+  { href: "/", label: "Startseite" },
+  { href: "/ueber-mich", label: "Über mich" },
+  { href: "/coaching", label: "Coaching" },
+  { href: "/ergebnisse", label: "Ergebnisse" },
+  { href: "/kontakt", label: "Kontakt" },
+];
+
+export function Header() {
+  const [isOpen, setIsOpen] = useState(false);
+
+  return (
+    <header className="fixed top-0 left-0 right-0 z-50">
+      {/* Thin gold accent line */}
+      <div className="h-[2px] bg-gradient-to-r from-transparent via-accent/60 to-transparent" />
+
+      <nav className="bg-bg/80 backdrop-blur-md border-b border-border/30">
+        <div className="max-w-6xl mx-auto px-6 h-18 flex items-center justify-between">
+          {/* Logo */}
+          <Link href="/" className="font-serif text-xl tracking-tight">
+            <span className="text-text">Chaos</span>
+            <span className="text-accent mx-1">zu</span>
+            <span className="text-text">Klarheit</span>
+          </Link>
+
+          {/* Desktop Navigation */}
+          <div className="hidden lg:flex items-center gap-8">
+            {navLinks.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="text-sm text-text-muted hover:text-accent transition-colors duration-300"
+              >
+                {link.label}
+              </Link>
+            ))}
+            <Link
+              href="/kontakt"
+              className="text-sm bg-accent text-white px-5 py-2.5 rounded-full transition-all duration-300 hover:shadow-[0_4px_20px_-4px_rgba(184,134,11,0.4)] hover:bg-accent/90"
+            >
+              Erstgespräch buchen
+            </Link>
+          </div>
+
+          {/* Mobile Hamburger */}
+          <button
+            onClick={() => setIsOpen(!isOpen)}
+            className="lg:hidden flex flex-col gap-1.5 p-2"
+            aria-label="Menü öffnen"
+          >
+            <span
+              className={`w-6 h-0.5 bg-text transition-all duration-300 ${
+                isOpen ? "rotate-45 translate-y-2" : ""
+              }`}
+            />
+            <span
+              className={`w-6 h-0.5 bg-text transition-all duration-300 ${
+                isOpen ? "opacity-0" : ""
+              }`}
+            />
+            <span
+              className={`w-6 h-0.5 bg-text transition-all duration-300 ${
+                isOpen ? "-rotate-45 -translate-y-2" : ""
+              }`}
+            />
+          </button>
+        </div>
+      </nav>
+
+      {/* Mobile Menu */}
+      <div
+        className={`lg:hidden overflow-hidden transition-all duration-300 bg-bg/95 backdrop-blur-md border-b border-border/30 ${
+          isOpen ? "max-h-96" : "max-h-0"
+        }`}
+      >
+        <div className="px-6 py-6 flex flex-col gap-4">
+          {navLinks.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              onClick={() => setIsOpen(false)}
+              className="text-lg text-text-muted hover:text-accent transition-colors"
+            >
+              {link.label}
+            </Link>
+          ))}
+          <Link
+            href="/kontakt"
+            onClick={() => setIsOpen(false)}
+            className="text-center bg-accent text-white px-5 py-3 rounded-full transition-all duration-300 hover:shadow-[0_4px_20px_-4px_rgba(184,134,11,0.4)] hover:bg-accent/90 mt-2"
+          >
+            Erstgespräch buchen
+          </Link>
+        </div>
+      </div>
+    </header>
+  );
+}
