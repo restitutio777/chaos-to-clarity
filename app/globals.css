@@ -30,11 +30,11 @@ body {
   color: var(--color-text);
 }
 
-/* Fade-in animation */
-@keyframes fade-up {
+/* ─── V2 EDITORIAL ENTRANCE ─── */
+@keyframes hero-entrance {
   from {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(24px);
   }
   to {
     opacity: 1;
@@ -43,17 +43,120 @@ body {
 }
 
 .animate-fade-up {
-  animation: fade-up 0.6s ease-out forwards;
+  animation: hero-entrance 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .animate-fade-up-delay {
-  animation: fade-up 0.6s ease-out 0.2s forwards;
+  animation: hero-entrance 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.15s forwards;
   opacity: 0;
 }
 
 .animate-fade-up-delay-2 {
-  animation: fade-up 0.6s ease-out 0.4s forwards;
+  animation: hero-entrance 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.3s forwards;
   opacity: 0;
+}
+
+.animate-fade-up-delay-3 {
+  animation: hero-entrance 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.45s forwards;
+  opacity: 0;
+}
+
+/* ─── LINE DRAW ANIMATION ─── */
+@keyframes draw-line {
+  from { stroke-dashoffset: 1000; }
+  to { stroke-dashoffset: 0; }
+}
+
+.animate-draw-line {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: draw-line 1.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* ─── PULSE SETTLE (step dots) ─── */
+@keyframes pulse-settle {
+  0% { transform: scale(0.6); opacity: 0; }
+  50% { transform: scale(1.4); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.animate-pulse-settle {
+  animation: pulse-settle 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* ─── EXPAND FROM CENTER ─── */
+@keyframes expand-center {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+.animate-expand-center {
+  transform-origin: center;
+  animation: expand-center 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* ─── GLOW PULSE (CTA background) ─── */
+@keyframes glow-pulse {
+  0%, 100% { opacity: 0.03; transform: scale(1); }
+  50% { opacity: 0.08; transform: scale(1.05); }
+}
+
+.animate-glow-pulse {
+  animation: glow-pulse 20s ease-in-out infinite;
+}
+
+/* ─── CORNER DRAW ─── */
+@keyframes corner-draw-tl {
+  from { clip-path: inset(0 100% 100% 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+@keyframes corner-draw-br {
+  from { clip-path: inset(100% 0 0 100%); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+.animate-corner-tl {
+  animation: corner-draw-tl 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.3s forwards;
+  clip-path: inset(0 100% 100% 0);
+}
+
+.animate-corner-br {
+  animation: corner-draw-br 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.5s forwards;
+  clip-path: inset(100% 0 0 100%);
+}
+
+/* ─── BORDER DRAW (testimonial left border) ─── */
+@keyframes border-draw-down {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+
+.animate-border-draw {
+  transform-origin: top;
+  animation: border-draw-down 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* ─── QUOTE MARK SCALE ─── */
+@keyframes quote-scale {
+  from { opacity: 0; transform: scale(1.4); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.animate-quote-scale {
+  animation: quote-scale 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* ─── LABEL LINE WIDTH ─── */
+@keyframes label-line-draw {
+  from { width: 0; }
+  to { width: 2rem; }
+}
+
+.animate-label-line {
+  animation: label-line-draw 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards;
+  width: 0;
+  overflow: hidden;
 }
 
 /* Card hover lift effect */
@@ -109,6 +212,46 @@ body {
 /* Gold glow for pricing card */
 .glow-gold {
   box-shadow: 0 0 60px -15px rgba(184, 134, 11, 0.2);
+}
+
+/* ─── PARALLAX IMAGE ─── */
+.parallax-image {
+  will-change: transform;
+  transition: transform 0.1s linear;
+}
+
+/* ─── CUSTOM DURATIONS for Tailwind v4 ─── */
+.duration-800 {
+  transition-duration: 800ms;
+}
+
+.duration-900 {
+  transition-duration: 900ms;
+}
+
+.duration-1000 {
+  transition-duration: 1000ms;
+}
+
+/* ─── REDUCED MOTION ─── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .parallax-image {
+    will-change: auto;
+  }
+}
+
+/* ─── MOBILE: disable parallax, keep fades ─── */
+@media (max-width: 768px) {
+  .parallax-image {
+    will-change: auto;
+    transition: none;
+  }
 }
 
 /* Subtle grain texture overlay */

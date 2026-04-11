@@ -3,6 +3,7 @@ import { Abel, Alef } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { ScrollProgress } from "@/components/ScrollProgress";
 
 const abel = Abel({
   variable: "--font-abel",
@@ -56,6 +57,7 @@ export default function RootLayout({
     >
       <body className="min-h-screen flex flex-col bg-bg text-text">
         <Header />
+        <ScrollProgress />
         <main className="flex-1">{children}</main>
         <Footer />
       </body>
