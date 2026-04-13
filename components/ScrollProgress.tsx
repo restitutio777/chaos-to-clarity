@@ -36,17 +36,17 @@ export function ScrollProgress() {
           background: `linear-gradient(
             to bottom,
             transparent 0%,
-            rgba(181, 115, 106, 0.15) 10%,
-            rgba(181, 115, 106, 0.3) 30%,
-            rgba(181, 115, 106, 0.5) 60%,
-            rgba(181, 115, 106, 0.8) 100%
+            rgba(181, 106, 92, 0.15) 10%,
+            rgba(181, 106, 92, 0.3) 30%,
+            rgba(181, 106, 92, 0.5) 60%,
+            rgba(181, 106, 92, 0.8) 100%
           )`,
         }}
       />
 
       {/* Active dot at current position */}
       <div
-        className="absolute right-0 w-[6px] h-[6px] -translate-x-[2px] rounded-full bg-accent shadow-[0_0_8px_rgba(181,115,106,0.4)] transition-none"
+        className="absolute right-0 w-[6px] h-[6px] -translate-x-[2px] rounded-full bg-accent shadow-[0_0_8px_rgba(181,106,92,0.4)] transition-none"
         style={{ top: `${progress * 100}%` }}
       />
     </div>

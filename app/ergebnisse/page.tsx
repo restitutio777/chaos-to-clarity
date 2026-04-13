@@ -157,7 +157,7 @@ export default function Ergebnisse() {
             </p>
             <Link
               href="/kontakt"
-              className="btn-shimmer btn-press inline-block bg-accent-soft text-dark px-10 py-4.5 rounded-full text-base font-medium transition-all duration-300 hover:shadow-[0_12px_40px_-8px_rgba(222,196,189,0.45)] hover:bg-accent-soft/90"
+              className="btn-shimmer btn-press inline-block bg-accent-soft text-dark px-10 py-4.5 rounded-full text-base font-medium transition-all duration-300 hover:shadow-[0_12px_40px_-8px_rgba(228,200,188,0.45)] hover:bg-accent-soft/90"
             >
               Erstgespräch vereinbaren
             </Link>

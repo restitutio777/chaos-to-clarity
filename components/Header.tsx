@@ -41,7 +41,7 @@ export function Header() {
             ))}
             <Link
               href="/kontakt"
-              className="btn-shimmer btn-press text-sm bg-accent text-white px-6 py-2.5 rounded-full transition-all duration-300 hover:shadow-[0_6px_24px_-4px_rgba(181,115,106,0.4)] hover:bg-accent/90"
+              className="btn-shimmer btn-press text-sm bg-accent text-white px-6 py-2.5 rounded-full transition-all duration-300 hover:shadow-[0_6px_24px_-4px_rgba(181,106,92,0.4)] hover:bg-accent/90"
             >
               Erstgespräch buchen
             </Link>
@@ -92,7 +92,7 @@ export function Header() {
           <Link
             href="/kontakt"
             onClick={() => setIsOpen(false)}
-            className="btn-shimmer btn-press text-center bg-accent text-white px-5 py-3 rounded-full transition-all duration-300 hover:shadow-[0_6px_24px_-4px_rgba(181,115,106,0.4)] hover:bg-accent/90 mt-2"
+            className="btn-shimmer btn-press text-center bg-accent text-white px-5 py-3 rounded-full transition-all duration-300 hover:shadow-[0_6px_24px_-4px_rgba(181,106,92,0.4)] hover:bg-accent/90 mt-2"
           >
             Erstgespräch buchen
           </Link>

@@ -103,7 +103,7 @@ export default function Kontakt() {
 
                 <button
                   type="submit"
-                  className="btn-shimmer btn-press w-full bg-accent text-white px-8 py-4.5 rounded-full text-base font-medium transition-all duration-300 hover:shadow-[0_12px_40px_-8px_rgba(181,115,106,0.4)] hover:bg-accent/90"
+                  className="btn-shimmer btn-press w-full bg-accent text-white px-8 py-4.5 rounded-full text-base font-medium transition-all duration-300 hover:shadow-[0_12px_40px_-8px_rgba(181,106,92,0.4)] hover:bg-accent/90"
                 >
                   Nachricht senden
                 </button>

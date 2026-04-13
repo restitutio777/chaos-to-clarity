@@ -1,18 +1,18 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-bg: #FDFBF9;
-  --color-bg-muted: #F5F0ED;
+  --color-bg: #FDFBF8;
+  --color-bg-muted: #F5F0EC;
   --color-text: #2A2320;
-  --color-text-muted: #8A7E78;
-  --color-accent: #B5736A;
-  --color-accent-deep: #8E574F;
-  --color-accent-soft: #DEC4BD;
-  --color-accent-glow: rgba(181, 115, 106, 0.06);
-  --color-sage: #A2AE9D;
-  --color-dark: #54463A;
-  --color-dark-warm: #4A3D34;
-  --color-border: #E5DDD9;
+  --color-text-muted: #8C8078;
+  --color-accent: #B56A5C;
+  --color-accent-deep: #8F5347;
+  --color-accent-soft: #E4C8BC;
+  --color-accent-glow: rgba(181, 106, 92, 0.07);
+  --color-sage: #8EAA85;
+  --color-dark: #52443B;
+  --color-dark-warm: #483C35;
+  --color-border: #E4DCD6;
   --color-white: #FFFFFF;
 
   --font-serif: var(--font-instrument-serif);
@@ -180,7 +180,7 @@ body {
   background: linear-gradient(
     135deg,
     var(--color-accent) 0%,
-    #C4918A 45%,
+    #C48A7E 45%,
     var(--color-accent-soft) 100%
   );
   -webkit-background-clip: text;
@@ -191,8 +191,8 @@ body {
 /* ─── HERO HEADING GLOW ─── */
 .hero-heading-glow {
   text-shadow:
-    0 0 120px rgba(181, 115, 106, 0.10),
-    0 0 60px rgba(181, 115, 106, 0.05);
+    0 0 120px rgba(181, 106, 92, 0.10),
+    0 0 60px rgba(181, 106, 92, 0.05);
 }
 
 /* ─── ATMOSPHERIC SECTION GLOW ─── */
@@ -210,8 +210,8 @@ body {
   height: 80%;
   background: radial-gradient(
     ellipse at center,
-    rgba(181, 115, 106, 0.04) 0%,
-    rgba(222, 196, 189, 0.02) 40%,
+    rgba(181, 106, 92, 0.04) 0%,
+    rgba(228, 200, 188, 0.02) 40%,
     transparent 70%
   );
   pointer-events: none;
@@ -221,7 +221,7 @@ body {
 /* ─── DARK ATMOSPHERIC BACKGROUND ─── */
 .dark-atmospheric {
   background:
-    radial-gradient(ellipse at 25% 40%, rgba(181, 115, 106, 0.05) 0%, transparent 55%),
+    radial-gradient(ellipse at 25% 40%, rgba(181, 106, 92, 0.05) 0%, transparent 55%),
     radial-gradient(ellipse at 75% 60%, rgba(162, 174, 157, 0.04) 0%, transparent 55%),
     radial-gradient(ellipse at 50% 100%, rgba(45, 41, 38, 0.8) 0%, transparent 50%),
     var(--color-dark);
@@ -331,7 +331,7 @@ body {
 
 /* Gold glow for pricing card */
 .glow-gold {
-  box-shadow: 0 0 60px -15px rgba(181, 115, 106, 0.2);
+  box-shadow: 0 0 60px -15px rgba(181, 106, 92, 0.2);
 }
 
 /* ─── PARALLAX IMAGE ─── */
@@ -398,7 +398,7 @@ body::before {
   inset: 0;
   background: radial-gradient(
     600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-    rgba(181, 115, 106, 0.03) 0%,
+    rgba(181, 106, 92, 0.03) 0%,
     transparent 60%
   );
   pointer-events: none;

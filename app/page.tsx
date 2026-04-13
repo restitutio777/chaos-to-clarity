@@ -49,7 +49,7 @@ export default function Home() {
           <div className="animate-fade-up-delay-2 mt-14 flex flex-col sm:flex-row gap-4 justify-center">
             <Link
               href="/kontakt"
-              className="btn-shimmer btn-press bg-accent text-white px-10 py-4.5 rounded-full text-base font-medium transition-all duration-300 hover:shadow-[0_12px_40px_-8px_rgba(181,115,106,0.5)] hover:bg-accent/90"
+              className="btn-shimmer btn-press bg-accent text-white px-10 py-4.5 rounded-full text-base font-medium transition-all duration-300 hover:shadow-[0_12px_40px_-8px_rgba(181,106,92,0.5)] hover:bg-accent/90"
             >
               Kostenloses Erstgespräch
             </Link>
@@ -386,7 +386,7 @@ export default function Home() {
             <FadeIn delay={600}>
               <Link
                 href="/kontakt"
-                className="btn-shimmer btn-press inline-block bg-accent-soft text-dark px-10 py-4.5 rounded-full text-base font-medium transition-all duration-300 hover:shadow-[0_12px_40px_-8px_rgba(222,196,189,0.45)] hover:bg-accent-soft/90 relative"
+                className="btn-shimmer btn-press inline-block bg-accent-soft text-dark px-10 py-4.5 rounded-full text-base font-medium transition-all duration-300 hover:shadow-[0_12px_40px_-8px_rgba(228,200,188,0.45)] hover:bg-accent-soft/90 relative"
               >
                 Lass uns sprechen
               </Link>
