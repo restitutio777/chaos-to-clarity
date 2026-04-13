@@ -46,8 +46,8 @@ export default function UeberMich() {
               <div className="absolute -top-3 -left-3 w-10 h-10 border-t-2 border-l-2 border-accent/25 rounded-tl-xl z-10" />
               <div className="absolute -bottom-3 -right-3 w-10 h-10 border-b-2 border-r-2 border-accent/25 rounded-br-xl z-10" />
               <Image
-                src="/images/beige-marble.jpg"
-                alt="Natürliche Marmortextur — Struktur und Klarheit"
+                src="/images/ings/medium-shot-people-learning-job_web.jpg"
+                alt="Professionelle Coaching-Atmosphäre — gemeinsam wachsen"
                 fill
                 className="object-cover"
                 sizes="(max-width: 768px) 100vw, 50vw"
@@ -58,7 +58,7 @@ export default function UeberMich() {
 
           <FadeIn delay={200}>
             <div className="order-1 md:order-2">
-              <h2 className="font-serif text-3xl md:text-4xl leading-tight mb-6">
+              <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl leading-tight tracking-editorial mb-6">
                 Mein Weg
               </h2>
               <div className="space-y-4 text-text-muted leading-relaxed">
@@ -89,7 +89,7 @@ export default function UeberMich() {
       <Section>
         <FadeIn>
           <div className="text-center mb-16">
-            <h2 className="font-serif text-3xl md:text-5xl leading-tight">
+            <h2 className="font-serif text-3xl md:text-5xl lg:text-6xl leading-tight tracking-editorial">
               Meine Werte
             </h2>
           </div>
@@ -145,7 +145,7 @@ export default function UeberMich() {
       <Section muted>
         <FadeIn>
           <div className="max-w-3xl mx-auto">
-            <h2 className="font-serif text-3xl md:text-4xl leading-tight mb-10">
+            <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl leading-tight tracking-editorial mb-10">
               Qualifikationen
             </h2>
             <div className="space-y-0">
@@ -199,7 +199,7 @@ export default function UeberMich() {
         <FadeIn>
           <div className="text-center max-w-2xl mx-auto">
             <div className="w-12 h-px bg-gradient-to-r from-transparent via-accent/40 to-transparent mx-auto mb-8" />
-            <h2 className="font-serif text-3xl md:text-4xl leading-tight mb-6">
+            <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl leading-tight tracking-editorial mb-6">
               Klingt das nach dem, was du brauchst?
             </h2>
             <p className="text-text-muted leading-relaxed mb-8">
@@ -208,7 +208,7 @@ export default function UeberMich() {
             </p>
             <Link
               href="/kontakt"
-              className="inline-block bg-accent text-white px-8 py-4 rounded-full text-base transition-all duration-300 hover:shadow-[0_8px_30px_-6px_rgba(184,134,11,0.4)] hover:bg-accent/90"
+              className="btn-shimmer btn-press inline-block bg-accent text-white px-10 py-4.5 rounded-full text-base font-medium transition-all duration-300 hover:shadow-[0_12px_40px_-8px_rgba(181,115,106,0.4)] hover:bg-accent/90"
             >
               Erstgespräch vereinbaren
             </Link>

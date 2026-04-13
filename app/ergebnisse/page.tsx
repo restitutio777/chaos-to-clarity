@@ -146,18 +146,18 @@ export default function Ergebnisse() {
         <FadeIn>
           <div className="text-center max-w-2xl mx-auto">
             <div className="w-16 h-px bg-gradient-to-r from-transparent via-accent-soft/40 to-transparent mx-auto mb-10" />
-            <h2 className="font-serif text-3xl md:text-4xl leading-tight text-white mb-6">
+            <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl leading-tight tracking-editorial text-white mb-6">
               Bereit für deine eigene
               <br />
               <span className="italic text-accent-soft">Transformation?</span>
             </h2>
-            <p className="text-white/50 leading-relaxed mb-8">
+            <p className="text-white/45 leading-[1.7] mb-8">
               Der erste Schritt ist ein Gespräch. Kostenlos, unverbindlich und
               vertraulich.
             </p>
             <Link
               href="/kontakt"
-              className="inline-block bg-accent-soft text-dark px-8 py-4 rounded-full text-base font-medium transition-all duration-300 hover:shadow-[0_8px_30px_-6px_rgba(212,165,116,0.4)] hover:bg-accent-soft/90"
+              className="btn-shimmer btn-press inline-block bg-accent-soft text-dark px-10 py-4.5 rounded-full text-base font-medium transition-all duration-300 hover:shadow-[0_12px_40px_-8px_rgba(222,196,189,0.45)] hover:bg-accent-soft/90"
             >
               Erstgespräch vereinbaren
             </Link>

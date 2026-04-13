@@ -37,8 +37,8 @@ export default function Kontakt() {
 
       {/* Image divider */}
       <ImageDivider
-        src="/images/sand-ripples.jpg"
-        alt="Warme Sandtextur — der erste Schritt"
+        src="/images/ings/ashley-batz-betmvwgycly-unsplash_web.jpg"
+        alt="Steinlabyrinth am Meer — der erste Schritt zu Klarheit"
         height="sm"
       />
 
@@ -103,7 +103,7 @@ export default function Kontakt() {
 
                 <button
                   type="submit"
-                  className="w-full bg-accent text-white px-8 py-4 rounded-full text-base transition-all duration-300 hover:shadow-[0_8px_30px_-6px_rgba(184,134,11,0.4)] hover:bg-accent/90"
+                  className="btn-shimmer btn-press w-full bg-accent text-white px-8 py-4.5 rounded-full text-base font-medium transition-all duration-300 hover:shadow-[0_12px_40px_-8px_rgba(181,115,106,0.4)] hover:bg-accent/90"
                 >
                   Nachricht senden
                 </button>

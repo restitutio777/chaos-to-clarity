@@ -62,8 +62,8 @@ export default function Coaching() {
 
       {/* Image divider */}
       <ImageDivider
-        src="/images/beige-texture.jpg"
-        alt="Warme Sandsteintextur"
+        src="/images/ings/christin-hume-hcfwew744z4-unsplash_web.jpg"
+        alt="Frau arbeitet konzentriert am Laptop — Coaching-Arbeit"
         height="sm"
       />
 
@@ -72,7 +72,7 @@ export default function Coaching() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16">
           <FadeIn>
             <div>
-              <h2 className="font-serif text-3xl md:text-4xl leading-tight mb-6">
+              <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl leading-tight tracking-editorial mb-6">
                 Für wen ist das Coaching?
               </h2>
               <p className="text-text-muted leading-relaxed">
@@ -121,7 +121,7 @@ export default function Coaching() {
       <Section>
         <FadeIn>
           <div className="text-center mb-16">
-            <h2 className="font-serif text-3xl md:text-5xl leading-tight">
+            <h2 className="font-serif text-3xl md:text-5xl lg:text-6xl leading-tight tracking-editorial">
               Was dich erwartet
             </h2>
           </div>
@@ -205,7 +205,7 @@ export default function Coaching() {
       <Section muted>
         <FadeIn>
           <div className="max-w-2xl mx-auto text-center">
-            <h2 className="font-serif text-3xl md:text-5xl leading-tight mb-6">
+            <h2 className="font-serif text-3xl md:text-5xl lg:text-6xl leading-tight tracking-editorial mb-6">
               Investition in dich
             </h2>
             <p className="text-text-muted leading-relaxed mb-12">
@@ -254,7 +254,7 @@ export default function Coaching() {
 
               <Link
                 href="/kontakt"
-                className="inline-block w-full text-center bg-accent text-white px-8 py-4 rounded-full text-base transition-all duration-300 hover:shadow-[0_8px_30px_-6px_rgba(184,134,11,0.4)] hover:bg-accent/90"
+                className="btn-shimmer btn-press inline-block w-full text-center bg-accent text-white px-8 py-4.5 rounded-full text-base font-medium transition-all duration-300 hover:shadow-[0_12px_40px_-8px_rgba(181,115,106,0.4)] hover:bg-accent/90"
               >
                 Kostenloses Erstgespräch buchen
               </Link>
@@ -265,8 +265,8 @@ export default function Coaching() {
 
       {/* Image divider */}
       <ImageDivider
-        src="/images/cream-fabric.jpg"
-        alt="Sanfte Stofftextur"
+        src="/images/ings/smiling-creative-businesswoman-going-through-paperwork-talking-her-female-colleague-office_web.jpg"
+        alt="Zwei Frauen im persönlichen Coaching-Gespräch"
         height="sm"
       />
 
@@ -274,7 +274,7 @@ export default function Coaching() {
       <Section>
         <FadeIn>
           <div className="max-w-3xl mx-auto">
-            <h2 className="font-serif text-3xl md:text-4xl leading-tight mb-12 text-center">
+            <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl leading-tight tracking-editorial mb-12 text-center">
               Häufige Fragen
             </h2>
             <Accordion items={faqItems} />

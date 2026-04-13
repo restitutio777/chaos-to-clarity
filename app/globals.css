@@ -1,18 +1,22 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-bg: #FDFCFA;
-  --color-bg-muted: #F5F0EB;
-  --color-text: #1C1917;
-  --color-text-muted: #78716C;
-  --color-accent: #B8860B;
-  --color-accent-soft: #D4A574;
-  --color-dark: #2D2926;
-  --color-border: #E7E0D8;
+  --color-bg: #FDFBF9;
+  --color-bg-muted: #F5F0ED;
+  --color-text: #2A2320;
+  --color-text-muted: #8A7E78;
+  --color-accent: #B5736A;
+  --color-accent-deep: #8E574F;
+  --color-accent-soft: #DEC4BD;
+  --color-accent-glow: rgba(181, 115, 106, 0.06);
+  --color-sage: #A2AE9D;
+  --color-dark: #54463A;
+  --color-dark-warm: #4A3D34;
+  --color-border: #E5DDD9;
   --color-white: #FFFFFF;
 
-  --font-serif: var(--font-abel);
-  --font-sans: var(--font-alef);
+  --font-serif: var(--font-instrument-serif);
+  --font-sans: var(--font-fira-sans);
 }
 
 html {
@@ -171,13 +175,129 @@ body {
     0 8px 16px -4px rgba(28, 25, 23, 0.04);
 }
 
-/* Gradient text effect */
+/* Gradient text effect — rose to sage */
 .text-gradient {
-  background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-accent-soft) 100%);
+  background: linear-gradient(
+    135deg,
+    var(--color-accent) 0%,
+    #C4918A 45%,
+    var(--color-accent-soft) 100%
+  );
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
+
+/* ─── HERO HEADING GLOW ─── */
+.hero-heading-glow {
+  text-shadow:
+    0 0 120px rgba(181, 115, 106, 0.10),
+    0 0 60px rgba(181, 115, 106, 0.05);
+}
+
+/* ─── ATMOSPHERIC SECTION GLOW ─── */
+.section-glow-warm {
+  position: relative;
+}
+
+.section-glow-warm::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 70%;
+  height: 80%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(181, 115, 106, 0.04) 0%,
+    rgba(222, 196, 189, 0.02) 40%,
+    transparent 70%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ─── DARK ATMOSPHERIC BACKGROUND ─── */
+.dark-atmospheric {
+  background:
+    radial-gradient(ellipse at 25% 40%, rgba(181, 115, 106, 0.05) 0%, transparent 55%),
+    radial-gradient(ellipse at 75% 60%, rgba(162, 174, 157, 0.04) 0%, transparent 55%),
+    radial-gradient(ellipse at 50% 100%, rgba(45, 41, 38, 0.8) 0%, transparent 50%),
+    var(--color-dark);
+}
+
+/* ─── GLASS CARD ─── */
+.glass-card {
+  background: rgba(253, 252, 250, 0.55);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(231, 224, 216, 0.6);
+}
+
+/* ─── NAV LINK HOVER LINE ─── */
+.nav-link-line {
+  position: relative;
+}
+
+.nav-link-line::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 50%;
+  width: 0;
+  height: 1px;
+  background: var(--color-accent);
+  transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1), left 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-link-line:hover::after {
+  width: 100%;
+  left: 0;
+}
+
+/* ─── SHIMMER ON GOLD ELEMENTS ─── */
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+.btn-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 40%,
+    rgba(255, 255, 255, 0.12) 50%,
+    transparent 60%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* ─── BUTTON PRESS FEEDBACK ─── */
+.btn-press {
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+}
+
+.btn-press:active {
+  transform: scale(0.96);
+}
+
+/* ─── STAGGER TIMING VARIATIONS ─── */
+.stagger-1 { animation-delay: 0ms; }
+.stagger-2 { animation-delay: 80ms; }
+.stagger-3 { animation-delay: 160ms; }
+.stagger-4 { animation-delay: 280ms; }
+.stagger-5 { animation-delay: 420ms; }
+.stagger-6 { animation-delay: 580ms; }
 
 /* Decorative floating orb animations */
 @keyframes float {
@@ -211,7 +331,7 @@ body {
 
 /* Gold glow for pricing card */
 .glow-gold {
-  box-shadow: 0 0 60px -15px rgba(184, 134, 11, 0.2);
+  box-shadow: 0 0 60px -15px rgba(181, 115, 106, 0.2);
 }
 
 /* ─── PARALLAX IMAGE ─── */
@@ -254,14 +374,48 @@ body {
   }
 }
 
-/* Subtle grain texture overlay */
+/* Grain texture overlay — pushed for more editorial film feel */
 body::before {
   content: '';
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 9999;
-  opacity: 0.03;
+  opacity: 0.045;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)'/%3E%3C/svg%3E");
   background-repeat: repeat;
+  mix-blend-mode: multiply;
+}
+
+/* ─── AMBIENT CURSOR GLOW (on hero only) ─── */
+.hero-ambient {
+  position: relative;
+}
+
+.hero-ambient::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(181, 115, 106, 0.03) 0%,
+    transparent 60%
+  );
+  pointer-events: none;
+  z-index: 1;
+  transition: opacity 0.5s ease;
+}
+
+/* ─── TESTIMONIAL QUOTE TYPOGRAPHY ─── */
+.hanging-quote {
+  text-indent: -0.45em;
+}
+
+/* ─── HEADING LETTER-SPACING SCALE ─── */
+.tracking-editorial {
+  letter-spacing: -0.03em;
+}
+
+.tracking-editorial-tight {
+  letter-spacing: -0.04em;
 }

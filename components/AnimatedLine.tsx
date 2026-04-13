@@ -17,7 +17,7 @@ interface AnimatedLineProps {
 export function AnimatedLine({
   direction = "horizontal",
   variant = "solid",
-  color = "rgba(184, 134, 11, 0.2)",
+  color = "rgba(181, 115, 106, 0.2)",
   duration = 1200,
   className = "",
 }: AnimatedLineProps) {

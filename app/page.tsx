@@ -8,43 +8,54 @@ import { RevealText } from "@/components/RevealText";
 export default function Home() {
   return (
     <>
-      {/* ─── HERO (Pathos + Ethos) ─── */}
-      <section className="relative min-h-screen flex items-center justify-center bg-bg pt-18 overflow-hidden">
-        {/* Decorative gradient orbs — independent, scattered motion (chaos phase) */}
-        <div className="absolute top-1/3 -left-40 w-[500px] h-[500px] bg-gradient-to-br from-accent/[0.06] to-accent-soft/[0.03] rounded-full blur-3xl animate-float pointer-events-none" />
-        <div className="absolute bottom-1/4 -right-32 w-[400px] h-[400px] bg-gradient-to-tl from-accent-soft/[0.05] to-transparent rounded-full blur-3xl animate-float-slow pointer-events-none" />
-        {/* Third orb — adds to the scattered feeling */}
-        <div className="absolute top-1/2 left-1/3 w-[300px] h-[300px] bg-gradient-to-br from-accent/[0.03] to-transparent rounded-full blur-3xl animate-float-slow pointer-events-none" style={{ animationDelay: "-4s" }} />
+      {/* ─── HERO — Full-bleed labyrinth image ─── */}
+      <section className="relative min-h-screen flex items-end justify-center overflow-hidden">
+        {/* Full-screen background image */}
+        <Image
+          src="/images/ings/ashley-batz-betmvwgycly-unsplash_web.jpg"
+          alt="Steinlabyrinth am Meer — der Weg von Chaos zu Klarheit"
+          fill
+          priority
+          className="object-cover object-center brightness-[0.6] saturate-[0.85] contrast-[1.1]"
+          sizes="100vw"
+        />
 
-        <div className="relative max-w-4xl mx-auto px-6 text-center">
-          {/* Decorative accent line — expands from center */}
-          <div className="animate-fade-up w-12 h-px bg-gradient-to-r from-transparent via-accent to-transparent mx-auto mb-8 animate-expand-center" />
+        {/* Layered overlays for depth + readability */}
+        <div className="absolute inset-0 bg-dark/30" />
+        <div className="absolute inset-0 bg-gradient-to-t from-dark/80 via-dark/30 to-transparent" />
+        {/* Warm rose tint for brand cohesion */}
+        <div className="absolute inset-0 bg-gradient-to-br from-accent/[0.08] via-transparent to-sage/[0.05] mix-blend-multiply" />
 
-          <p className="animate-fade-up text-sm uppercase tracking-[0.25em] text-accent mb-6 font-medium">
+        {/* Content — anchored to lower third */}
+        <div className="relative z-10 max-w-4xl mx-auto px-6 text-center pb-28 md:pb-32 pt-40">
+          {/* Decorative accent line */}
+          <div className="animate-fade-up w-16 h-px bg-gradient-to-r from-transparent via-accent-soft/60 to-transparent mx-auto mb-8 animate-expand-center" />
+
+          <p className="animate-fade-up text-sm uppercase tracking-[0.3em] text-accent-soft mb-8 font-medium">
             1:1 Coaching
           </p>
 
-          <RevealText as="h1" className="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-7xl leading-[1.08] tracking-tight">
+          <RevealText as="h1" className="font-serif text-5xl sm:text-6xl md:text-7xl lg:text-8xl leading-[1.04] tracking-editorial text-white">
             Dein Leben ist
             <br />
             <span className="text-gradient">zu voll</span> für zu wenig.
           </RevealText>
 
-          <p className="animate-fade-up-delay text-lg md:text-xl text-text-muted mt-8 max-w-2xl mx-auto leading-relaxed">
+          <p className="animate-fade-up-delay text-lg md:text-xl text-white/60 mt-10 max-w-2xl mx-auto leading-[1.7]">
             Du funktionierst — aber du lebst nicht. Es ist Zeit, Klarheit zu
             schaffen. Für das, was wirklich zählt.
           </p>
 
-          <div className="animate-fade-up-delay-2 mt-12 flex flex-col sm:flex-row gap-4 justify-center">
+          <div className="animate-fade-up-delay-2 mt-14 flex flex-col sm:flex-row gap-4 justify-center">
             <Link
               href="/kontakt"
-              className="bg-accent text-white px-8 py-4 rounded-full text-base transition-all duration-300 hover:shadow-[0_8px_30px_-6px_rgba(184,134,11,0.4)] hover:bg-accent/90"
+              className="btn-shimmer btn-press bg-accent text-white px-10 py-4.5 rounded-full text-base font-medium transition-all duration-300 hover:shadow-[0_12px_40px_-8px_rgba(181,115,106,0.5)] hover:bg-accent/90"
             >
               Kostenloses Erstgespräch
             </Link>
             <Link
               href="/coaching"
-              className="border border-border text-text px-8 py-4 rounded-full text-base hover:border-accent/30 hover:bg-bg-muted transition-all duration-300"
+              className="btn-press border border-white/25 text-white px-10 py-4.5 rounded-full text-base hover:border-white/50 hover:bg-white/10 backdrop-blur-sm transition-all duration-300"
             >
               Mehr erfahren
             </Link>
@@ -52,30 +63,30 @@ export default function Home() {
         </div>
 
         {/* Scroll indicator */}
-        <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3 animate-fade-up-delay-3">
-          <span className="text-[10px] uppercase tracking-[0.2em] text-text-muted/30 font-medium">
+        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3 animate-fade-up-delay-3 z-10">
+          <span className="text-[10px] uppercase tracking-[0.25em] text-white/30 font-medium">
             Scroll
           </span>
-          <div className="w-px h-8 bg-border relative overflow-hidden rounded-full">
-            <div className="absolute inset-x-0 h-1/2 bg-accent/60 rounded-full animate-scroll-line" />
+          <div className="w-px h-10 bg-white/15 relative overflow-hidden rounded-full">
+            <div className="absolute inset-x-0 h-1/3 bg-accent-soft/70 rounded-full animate-scroll-line" />
           </div>
         </div>
       </section>
 
-      {/* ─── WAVE DIVIDER: Sand Dunes (chaos → process) ─── */}
+      {/* ─── WAVE DIVIDER: Warm texture (hero → process) ─── */}
       <WaveDivider
-        src="/images/sand-ripples.jpg"
-        alt="Goldene Sandlinien — von Chaos zu Klarheit"
+        src="/images/ings/zac-durant-_6hzpu9hyfg-unsplash_web.jpg"
+        alt="Mensch im goldenen Sonnenuntergang — Freiheit und Klarheit"
         height="sm"
         topColor="var(--color-bg)"
         bottomColor="var(--color-bg-muted)"
       />
 
       {/* ─── PROBLEM → TRANSFORMATION (Logos) ─── */}
-      <Section muted>
+      <Section muted glow>
         <FadeIn>
           <div className="text-center mb-16">
-            <RevealText as="h2" className="font-serif text-3xl md:text-5xl leading-tight">
+            <RevealText as="h2" className="font-serif text-3xl md:text-5xl lg:text-6xl leading-tight tracking-editorial">
               Was wäre, wenn es
               <br />
               <span className="italic text-gradient">einfacher</span> geht?
@@ -140,7 +151,7 @@ export default function Home() {
             },
           ].map((item, i) => (
             <FadeIn key={item.title} delay={i * 150} direction={item.direction} scale rotate>
-              <div className="text-center p-8 rounded-2xl card-lift bg-bg/60 backdrop-blur-sm">
+              <div className="text-center p-8 rounded-2xl card-lift glass-card">
                 <div className="w-16 h-16 mx-auto mb-6">{item.icon}</div>
                 <h3 className="font-serif text-xl mb-3">{item.title}</h3>
                 <p className="text-text-muted text-sm leading-relaxed">
@@ -153,13 +164,13 @@ export default function Home() {
       </Section>
 
       {/* ─── HOW IT WORKS (Logos) ─── */}
-      <Section>
+      <Section glow>
         <FadeIn>
           <div className="text-center mb-16">
             <p className="text-sm uppercase tracking-[0.25em] text-accent mb-4 font-medium">
               So funktioniert es
             </p>
-            <RevealText as="h2" className="font-serif text-3xl md:text-5xl leading-tight">
+            <RevealText as="h2" className="font-serif text-3xl md:text-5xl lg:text-6xl leading-tight tracking-editorial">
               Drei Schritte zu
               <br />
               deiner Klarheit
@@ -224,8 +235,8 @@ export default function Home() {
               <div className="absolute -top-3 -left-3 w-10 h-10 border-t-2 border-l-2 border-accent/25 rounded-tl-xl z-10 animate-corner-tl" />
               <div className="absolute -bottom-3 -right-3 w-10 h-10 border-b-2 border-r-2 border-accent/25 rounded-br-xl z-10 animate-corner-br" />
               <Image
-                src="/images/pampas-grass.jpg"
-                alt="Natürliche Textur — Coaching mit Klarheit"
+                src="/images/ings/charlesdeluvio-rrwivqzlm7k-unsplash_web.jpg"
+                alt="Persönliches Coaching-Gespräch — vertrauensvolle Atmosphäre"
                 fill
                 className="object-cover"
                 sizes="(max-width: 768px) 100vw, 50vw"
@@ -242,7 +253,7 @@ export default function Home() {
                   Über mich
                 </p>
               </div>
-              <RevealText as="h2" className="font-serif text-3xl md:text-4xl leading-tight mb-6">
+              <RevealText as="h2" className="font-serif text-3xl md:text-4xl lg:text-5xl leading-tight tracking-editorial mb-6">
                 Ich weiß, wie sich
                 <br />
                 Überforderung anfühlt.
@@ -288,7 +299,7 @@ export default function Home() {
             <p className="text-sm uppercase tracking-[0.25em] text-accent mb-4 font-medium">
               Stimmen
             </p>
-            <RevealText as="h2" className="font-serif text-3xl md:text-5xl leading-tight">
+            <RevealText as="h2" className="font-serif text-3xl md:text-5xl lg:text-6xl leading-tight tracking-editorial">
               Was meine Klienten sagen
             </RevealText>
           </div>
@@ -319,12 +330,12 @@ export default function Home() {
             },
           ].map((testimonial, i) => (
             <FadeIn key={i} delay={i * 120} direction={testimonial.direction} scale>
-              <div className="bg-bg-muted/50 rounded-2xl p-8 flex flex-col justify-between border-l-2 border-accent/20 card-lift h-full relative overflow-hidden">
+              <div className="glass-card rounded-2xl p-8 flex flex-col justify-between border-l-2 border-accent/25 card-lift h-full relative overflow-hidden">
                 <div>
-                  <span className="font-serif text-5xl leading-none text-accent/15 block mb-4 animate-quote-scale" style={{ animationDelay: `${i * 120 + 300}ms` }}>
+                  <span className="font-serif text-6xl leading-none text-accent/15 block mb-4 animate-quote-scale" style={{ animationDelay: `${i * 120 + 300}ms` }}>
                     &ldquo;
                   </span>
-                  <p className="text-text-muted leading-relaxed italic">
+                  <p className="text-text-muted leading-[1.75] italic hanging-quote">
                     {testimonial.quote}
                   </p>
                 </div>
@@ -340,8 +351,8 @@ export default function Home() {
 
       {/* ─── WAVE DIVIDER: Golden Water (clarity phase) ─── */}
       <WaveDivider
-        src="/images/golden-water.jpg"
-        alt="Goldenes Wasser — Ruhe und Klarheit"
+        src="/images/ings/christin-hume-hcfwew744z4-unsplash_web.jpg"
+        alt="Warme Atmosphäre — konzentriertes Arbeiten"
         height="sm"
         topColor="var(--color-bg)"
         bottomColor="var(--color-dark)"
@@ -358,7 +369,7 @@ export default function Home() {
             {/* Line expands from center */}
             <div className="w-16 h-px bg-gradient-to-r from-transparent via-accent-soft/40 to-transparent mx-auto mb-10 animate-expand-center" />
 
-            <RevealText as="h2" delay={200} className="font-serif text-3xl md:text-5xl leading-tight text-white mb-6">
+            <RevealText as="h2" delay={200} className="font-serif text-3xl md:text-5xl lg:text-6xl leading-tight tracking-editorial text-white mb-8">
               Stell dir vor, wie dein
               <br />
               Alltag aussehen{" "}
@@ -366,7 +377,7 @@ export default function Home() {
             </RevealText>
 
             <FadeIn delay={400}>
-              <p className="text-white/50 text-lg leading-relaxed mb-10 max-w-xl mx-auto">
+              <p className="text-white/45 text-lg md:text-xl leading-[1.7] mb-12 max-w-xl mx-auto">
                 Kein endloses Grübeln. Keine Überforderung. Stattdessen: Klarheit,
                 Ruhe und das Gefühl, genau dort zu sein, wo du sein willst.
               </p>
@@ -375,7 +386,7 @@ export default function Home() {
             <FadeIn delay={600}>
               <Link
                 href="/kontakt"
-                className="inline-block bg-accent-soft text-dark px-8 py-4 rounded-full text-base font-medium transition-all duration-300 hover:shadow-[0_8px_30px_-6px_rgba(212,165,116,0.4)] hover:bg-accent-soft/90 relative"
+                className="btn-shimmer btn-press inline-block bg-accent-soft text-dark px-10 py-4.5 rounded-full text-base font-medium transition-all duration-300 hover:shadow-[0_12px_40px_-8px_rgba(222,196,189,0.45)] hover:bg-accent-soft/90 relative"
               >
                 Lass uns sprechen
               </Link>

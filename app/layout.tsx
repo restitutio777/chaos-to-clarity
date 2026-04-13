@@ -1,21 +1,23 @@
 import type { Metadata } from "next";
-import { Abel, Alef } from "next/font/google";
+import { Instrument_Serif, Fira_Sans } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { ScrollProgress } from "@/components/ScrollProgress";
 
-const abel = Abel({
-  variable: "--font-abel",
+const instrumentSerif = Instrument_Serif({
+  variable: "--font-instrument-serif",
   subsets: ["latin"],
   weight: "400",
+  style: ["normal", "italic"],
   display: "swap",
 });
 
-const alef = Alef({
-  variable: "--font-alef",
+const firaSans = Fira_Sans({
+  variable: "--font-fira-sans",
   subsets: ["latin"],
-  weight: ["400", "700"],
+  weight: ["300", "400", "500", "600", "700"],
+  style: ["normal", "italic"],
   display: "swap",
 });
 
@@ -53,7 +55,7 @@ export default function RootLayout({
   return (
     <html
       lang="de"
-      className={`${abel.variable} ${alef.variable} antialiased`}
+      className={`${instrumentSerif.variable} ${firaSans.variable} antialiased`}
     >
       <body className="min-h-screen flex flex-col bg-bg text-text">
         <Header />
