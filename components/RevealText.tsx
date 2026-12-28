@@ -37,6 +37,7 @@ export function RevealText({
   return (
     <div ref={ref} className="overflow-hidden">
       <Tag
+        data-reveal
         className={`transition-transform ease-[cubic-bezier(0.16,1,0.3,1)] duration-900 ${
           visible ? "translate-y-0" : "translate-y-full"
         } ${className}`}

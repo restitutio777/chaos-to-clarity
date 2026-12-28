@@ -3,11 +3,15 @@ import Link from "next/link";
 import { Section } from "@/components/Section";
 import { FadeIn } from "@/components/FadeIn";
 import { ImageDivider } from "@/components/ImageDivider";
+import { JsonLd } from "@/components/JsonLd";
+import { VorlageHinweis } from "@/components/VorlageHinweis";
+import { breadcrumb } from "@/lib/jsonld";
+import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Ergebnisse & Stimmen",
   description:
-    "Echte Geschichten von echten Menschen. Erfahre, wie das Coaching das Leben meiner Klienten verändert hat.",
+    "Was sich durch das Coaching verändert: leichter entscheiden, mehr Struktur im Alltag, weniger Stress. Klienten erzählen.",
 };
 
 const testimonials = [
@@ -58,6 +62,7 @@ const testimonials = [
 export default function Ergebnisse() {
   return (
     <>
+      <JsonLd data={breadcrumb("/ergebnisse")} />
       {/* Hero */}
       <section className="pt-36 pb-20 md:pt-44 md:pb-28 bg-bg">
         <div className="max-w-6xl mx-auto px-6">
@@ -69,32 +74,32 @@ export default function Ergebnisse() {
               </p>
             </div>
             <h1 className="font-serif text-4xl md:text-6xl leading-[1.1] tracking-tight mb-6">
-              Echte Menschen.
+              Was sich ändert,{" "}
               <br />
-              <span className="italic text-gradient">Echte Veränderung.</span>
+              <span className="italic text-gradient">wenn es klarer wird.</span>
             </h1>
             <p className="text-lg text-text-muted leading-relaxed max-w-2xl">
               Jeder dieser Menschen stand einmal dort, wo du jetzt stehst. Lies
               ihre Geschichten — und stell dir vor, was auch für dich möglich
               ist.
             </p>
+            <VorlageHinweis className="max-w-2xl mt-8">
+              Die Stimmen auf dieser Seite sind Beispieltexte der Vorlage. Hier
+              stehen später echte Klientinnen und Klienten.
+            </VorlageHinweis>
           </div>
         </div>
       </section>
 
-      {/* Results overview */}
+      {/* Kennzahlen — nur, wenn in lib/site.ts belegbare Zahlen stehen */}
+      {site.kennzahlen.length > 0 && (
       <Section muted>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-          {[
-            { number: "50+", label: "Klienten begleitet" },
-            { number: "98%", label: "Weiterempfehlungsrate" },
-            { number: "3–6", label: "Monate bis zur Klarheit" },
-            { number: "4.9", label: "Durchschnittsbewertung" },
-          ].map((stat, i) => (
+          {site.kennzahlen.map((stat, i) => (
             <FadeIn key={i} delay={i * 100}>
               <div className="relative">
                 <p className="font-serif text-4xl md:text-5xl text-gradient leading-none">
-                  {stat.number}
+                  {stat.wert}
                 </p>
                 <div className="w-8 h-px bg-accent/25 mx-auto mt-3 mb-2" />
                 <p className="text-text-muted text-sm">{stat.label}</p>
@@ -103,6 +108,7 @@ export default function Ergebnisse() {
           ))}
         </div>
       </Section>
+      )}
 
       {/* Testimonials Grid */}
       <Section>
@@ -147,7 +153,7 @@ export default function Ergebnisse() {
           <div className="text-center max-w-2xl mx-auto">
             <div className="w-16 h-px bg-gradient-to-r from-transparent via-accent-soft/40 to-transparent mx-auto mb-10" />
             <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl leading-tight tracking-editorial text-white mb-6">
-              Bereit für deine eigene
+              Bereit für deine eigene{" "}
               <br />
               <span className="italic text-accent-soft">Transformation?</span>
             </h2>

@@ -4,10 +4,6 @@ interface WaveDividerProps {
   src: string;
   alt: string;
   height?: "sm" | "md" | "lg";
-  /** Color of the section above (for wave fill) */
-  topColor?: string;
-  /** Color of the section below (for wave fill) */
-  bottomColor?: string;
   /** Enable subtle parallax on the image */
   parallax?: boolean;
   /** Overlay tint */
@@ -24,8 +20,6 @@ export function WaveDivider({
   src,
   alt,
   height = "md",
-  topColor = "var(--color-bg)",
-  bottomColor = "var(--color-bg)",
   parallax = true,
   tint = "warm",
 }: WaveDividerProps) {

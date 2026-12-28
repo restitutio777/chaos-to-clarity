@@ -51,7 +51,9 @@ export function Header() {
           <button
             onClick={() => setIsOpen(!isOpen)}
             className="lg:hidden flex flex-col gap-1.5 p-2"
-            aria-label="Menü öffnen"
+            aria-label={isOpen ? "Menü schließen" : "Menü öffnen"}
+            aria-expanded={isOpen}
+            aria-controls="mobile-menu"
           >
             <span
               className={`w-6 h-0.5 bg-text transition-all duration-300 ${
@@ -72,8 +74,10 @@ export function Header() {
         </div>
       </nav>
 
-      {/* Mobile Menu */}
+      {/* Mobile Menu — geschlossen auch für Tastatur und Screenreader zu */}
       <div
+        id="mobile-menu"
+        inert={!isOpen}
         className={`lg:hidden overflow-hidden transition-all duration-300 bg-bg/95 backdrop-blur-md border-b border-border/30 ${
           isOpen ? "max-h-96" : "max-h-0"
         }`}

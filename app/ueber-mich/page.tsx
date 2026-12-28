@@ -4,6 +4,9 @@ import Image from "next/image";
 import { Section } from "@/components/Section";
 import { FadeIn } from "@/components/FadeIn";
 import { ImageDivider } from "@/components/ImageDivider";
+import { JsonLd } from "@/components/JsonLd";
+import { breadcrumb } from "@/lib/jsonld";
+import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Über mich",
@@ -14,6 +17,7 @@ export const metadata: Metadata = {
 export default function UeberMich() {
   return (
     <>
+      <JsonLd data={breadcrumb("/ueber-mich")} />
       {/* Hero */}
       <section className="pt-36 pb-20 md:pt-44 md:pb-28 bg-bg">
         <div className="max-w-6xl mx-auto px-6">
@@ -25,12 +29,13 @@ export default function UeberMich() {
               </p>
             </div>
             <h1 className="font-serif text-4xl md:text-6xl leading-[1.1] tracking-tight mb-6">
-              Ich glaube daran, dass
+              Ich glaube daran, dass{" "}
               <br />
               <span className="italic text-gradient">weniger mehr ist.</span>
             </h1>
             <p className="text-lg text-text-muted leading-relaxed max-w-2xl">
-              Mein Name ist [Dein Name]. Ich begleite vielbeschäftigte Menschen
+              {site.coach.name && `Mein Name ist ${site.coach.name}. `}
+              Ich begleite vielbeschäftigte Menschen
               dabei, ihr Leben zu vereinfachen — und die Dinge zu finden, die
               wirklich zählen.
             </p>
@@ -75,9 +80,8 @@ export default function UeberMich() {
                 </p>
                 <p>
                   Heute ist es meine Berufung, genau diese Klarheit für andere
-                  zu schaffen. Mit [X] Jahren Erfahrung in [Bereich] und
-                  fundierter Ausbildung in [Coaching-Methode/Zertifizierung]
-                  begleite ich Menschen, die bereit sind für echte Veränderung.
+                  zu schaffen. {site.coach.hintergrund && `${site.coach.hintergrund} `}
+                  Ich begleite Menschen, die bereit sind für echte Veränderung.
                 </p>
               </div>
             </div>
@@ -141,7 +145,8 @@ export default function UeberMich() {
         height="sm"
       />
 
-      {/* Credentials */}
+      {/* Credentials — erscheint, sobald in lib/site.ts Qualifikationen stehen */}
+      {site.coach.qualifikationen.length > 0 && (
       <Section muted>
         <FadeIn>
           <div className="max-w-3xl mx-auto">
@@ -149,23 +154,7 @@ export default function UeberMich() {
               Qualifikationen
             </h2>
             <div className="space-y-0">
-              {[
-                {
-                  title: "[Zertifizierung / Ausbildung]",
-                  org: "[Institution]",
-                  year: "[Jahr]",
-                },
-                {
-                  title: "[Studium / Abschluss]",
-                  org: "[Universität]",
-                  year: "[Jahr]",
-                },
-                {
-                  title: "[Weiterbildung / Zusatzausbildung]",
-                  org: "[Anbieter]",
-                  year: "[Jahr]",
-                },
-              ].map((cred, i) => (
+              {site.coach.qualifikationen.map((cred, i) => (
                 <div
                   key={i}
                   className="flex gap-6 items-start py-6 border-b border-border last:border-0"
@@ -173,18 +162,18 @@ export default function UeberMich() {
                   {/* Timeline dot and line */}
                   <div className="flex flex-col items-center shrink-0 pt-1.5">
                     <div className="w-3 h-3 rounded-full bg-accent/20 border-2 border-accent/40" />
-                    {i < 2 && (
+                    {i < site.coach.qualifikationen.length - 1 && (
                       <div className="w-px h-full bg-border mt-2" />
                     )}
                   </div>
 
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between flex-1">
                     <div>
-                      <p className="font-medium">{cred.title}</p>
-                      <p className="text-text-muted text-sm">{cred.org}</p>
+                      <p className="font-medium">{cred.titel}</p>
+                      <p className="text-text-muted text-sm">{cred.anbieter}</p>
                     </div>
                     <p className="text-text-muted text-sm mt-1 sm:mt-0">
-                      {cred.year}
+                      {cred.jahr}
                     </p>
                   </div>
                 </div>
@@ -193,6 +182,7 @@ export default function UeberMich() {
           </div>
         </FadeIn>
       </Section>
+      )}
 
       {/* CTA */}
       <Section>

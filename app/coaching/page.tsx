@@ -4,6 +4,9 @@ import { Section } from "@/components/Section";
 import { FadeIn } from "@/components/FadeIn";
 import { Accordion } from "@/components/Accordion";
 import { ImageDivider } from "@/components/ImageDivider";
+import { JsonLd } from "@/components/JsonLd";
+import { breadcrumb, faqGraph } from "@/lib/jsonld";
+import { faq } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "1:1 Coaching",
@@ -11,32 +14,11 @@ export const metadata: Metadata = {
     "Persönliches 1:1 Coaching für vielbeschäftigte Menschen. Von Überforderung zu Klarheit — in deinem Tempo.",
 };
 
-const faqItems = [
-  {
-    question: "Wie läuft das Erstgespräch ab?",
-    answer:
-      "Das Erstgespräch dauert ca. 30 Minuten und ist kostenlos. Wir lernen uns kennen, du erzählst mir von deiner Situation und wir schauen gemeinsam, ob und wie ich dich unterstützen kann.",
-  },
-  {
-    question: "Wie oft finden die Sessions statt?",
-    answer:
-      "Das kommt auf deine Bedürfnisse an. In der Regel treffen wir uns alle 1–2 Wochen. Den Rhythmus stimmen wir individuell ab.",
-  },
-  {
-    question: "Online oder persönlich?",
-    answer:
-      "Beides ist möglich. Die meisten Klienten schätzen die Flexibilität von Online-Sessions via Zoom. Persönliche Treffen sind nach Absprache ebenfalls möglich.",
-  },
-  {
-    question: "Wie lange dauert ein Coaching-Prozess?",
-    answer:
-      "Ein typischer Prozess dauert 3–6 Monate. Manche Klienten spüren bereits nach den ersten Sessions eine deutliche Veränderung. Es geht nicht um Dauer, sondern um Tiefe.",
-  },
-];
-
 export default function Coaching() {
   return (
     <>
+      <JsonLd data={breadcrumb("/coaching")} />
+      <JsonLd data={faqGraph()} />
       {/* Hero */}
       <section className="pt-36 pb-20 md:pt-44 md:pb-28 bg-bg">
         <div className="max-w-6xl mx-auto px-6">
@@ -48,7 +30,7 @@ export default function Coaching() {
               </p>
             </div>
             <h1 className="font-serif text-4xl md:text-6xl leading-[1.1] tracking-tight mb-6">
-              Dein persönlicher Weg
+              Dein persönlicher Weg{" "}
               <br />
               <span className="italic text-gradient">zu mehr Klarheit.</span>
             </h1>
@@ -277,7 +259,7 @@ export default function Coaching() {
             <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl leading-tight tracking-editorial mb-12 text-center">
               Häufige Fragen
             </h2>
-            <Accordion items={faqItems} />
+            <Accordion items={faq} />
           </div>
         </FadeIn>
       </Section>

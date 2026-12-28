@@ -4,6 +4,8 @@ import { Section } from "@/components/Section";
 import { FadeIn } from "@/components/FadeIn";
 import { WaveDivider } from "@/components/WaveDivider";
 import { RevealText } from "@/components/RevealText";
+import { VorlageHinweis } from "@/components/VorlageHinweis";
+import { site } from "@/lib/site";
 
 export default function Home() {
   return (
@@ -36,7 +38,7 @@ export default function Home() {
           </p>
 
           <RevealText as="h1" className="font-serif text-5xl sm:text-6xl md:text-7xl lg:text-8xl leading-[1.04] tracking-editorial text-white">
-            Dein Leben ist
+            Dein Leben ist{" "}
             <br />
             <span className="text-gradient">zu voll</span> für zu wenig.
           </RevealText>
@@ -78,8 +80,6 @@ export default function Home() {
         src="/images/ings/zac-durant-_6hzpu9hyfg-unsplash_web.jpg"
         alt="Mensch im goldenen Sonnenuntergang — Freiheit und Klarheit"
         height="sm"
-        topColor="var(--color-bg)"
-        bottomColor="var(--color-bg-muted)"
       />
 
       {/* ─── PROBLEM → TRANSFORMATION (Logos) ─── */}
@@ -87,7 +87,7 @@ export default function Home() {
         <FadeIn>
           <div className="text-center mb-16">
             <RevealText as="h2" className="font-serif text-3xl md:text-5xl lg:text-6xl leading-tight tracking-editorial">
-              Was wäre, wenn es
+              Was wäre, wenn es{" "}
               <br />
               <span className="italic text-gradient">einfacher</span> geht?
             </RevealText>
@@ -171,7 +171,7 @@ export default function Home() {
               So funktioniert es
             </p>
             <RevealText as="h2" className="font-serif text-3xl md:text-5xl lg:text-6xl leading-tight tracking-editorial">
-              Drei Schritte zu
+              Drei Schritte zu{" "}
               <br />
               deiner Klarheit
             </RevealText>
@@ -254,7 +254,7 @@ export default function Home() {
                 </p>
               </div>
               <RevealText as="h2" className="font-serif text-3xl md:text-4xl lg:text-5xl leading-tight tracking-editorial mb-6">
-                Ich weiß, wie sich
+                Ich weiß, wie sich{" "}
                 <br />
                 Überforderung anfühlt.
               </RevealText>
@@ -265,8 +265,8 @@ export default function Home() {
                 von Chaos zu Klarheit.
               </p>
               <p className="text-text-muted leading-relaxed mb-8">
-                Mit einem Hintergrund in [deine Qualifikation] und über [X]
-                Jahren Erfahrung im Coaching verbinde ich Struktur mit Empathie.
+                {site.coach.hintergrund && `${site.coach.hintergrund} `}
+                In meinen Coachings verbinde ich Struktur mit Empathie.
               </p>
               <Link
                 href="/ueber-mich"
@@ -302,6 +302,9 @@ export default function Home() {
             <RevealText as="h2" className="font-serif text-3xl md:text-5xl lg:text-6xl leading-tight tracking-editorial">
               Was meine Klienten sagen
             </RevealText>
+            <VorlageHinweis className="max-w-xl mx-auto mt-8">
+              Beispieltexte dieser Vorlage. Hier stehen später echte Stimmen.
+            </VorlageHinweis>
           </div>
         </FadeIn>
 
@@ -354,8 +357,6 @@ export default function Home() {
         src="/images/ings/christin-hume-hcfwew744z4-unsplash_web.jpg"
         alt="Warme Atmosphäre — konzentriertes Arbeiten"
         height="sm"
-        topColor="var(--color-bg)"
-        bottomColor="var(--color-dark)"
         tint="dark"
       />
 
@@ -370,7 +371,7 @@ export default function Home() {
             <div className="w-16 h-px bg-gradient-to-r from-transparent via-accent-soft/40 to-transparent mx-auto mb-10 animate-expand-center" />
 
             <RevealText as="h2" delay={200} className="font-serif text-3xl md:text-5xl lg:text-6xl leading-tight tracking-editorial text-white mb-8">
-              Stell dir vor, wie dein
+              Stell dir vor, wie dein{" "}
               <br />
               Alltag aussehen{" "}
               <span className="italic text-accent-soft">könnte.</span>

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { site } from "@/lib/site";
 
 const footerLinks = [
   {
@@ -68,12 +69,14 @@ export function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-16 pt-8 border-t border-white/5 flex flex-col sm:flex-row justify-between items-center gap-4 text-sm text-white/25">
+        <div className="mt-16 pt-8 border-t border-white/5 flex flex-col sm:flex-row justify-between items-center gap-4 text-sm text-white/50">
           <p>
             &copy; {new Date().getFullYear()} Von Chaos zu Klarheit
           </p>
-          <p className="text-white/15">
-            Coaching für Klarheit & Einfachheit
+          <p className={site.vorlage ? "text-white/60" : "text-white/40"}>
+            {site.vorlage
+              ? "Vorlage für Coaches: Stimmen und Angebot sind Beispiele"
+              : "Coaching für Klarheit & Einfachheit"}
           </p>
         </div>
       </div>

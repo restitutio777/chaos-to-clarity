@@ -53,6 +53,7 @@ export function FadeIn({
   return (
     <div
       ref={ref}
+      data-reveal
       className={`transition-all ease-out ${
         visible
           ? `opacity-100 ${dir.visible} ${scale ? "scale-100" : ""} ${rotate ? "rotate-0" : ""}`

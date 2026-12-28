@@ -1,36 +1,37 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Von Chaos zu Klarheit
 
-## Getting Started
+Website-Vorlage für Coaches im deutschsprachigen Raum: Startseite, Angebot mit FAQ, Über mich, Stimmen,
+Kontakt, Rechtsseiten. Next.js 16 (App Router), React 19, Tailwind 4.
 
-First, run the development server:
+Live: https://chaos-to-clarity-three.vercel.app
+
+**Stand:** Vorlage ohne reale Person. Stimmen und Angebot sind Beispiele, darauf weist die Seite selbst hin.
+
+## Befehle
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run lint
+npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Für eine echte Person einrichten
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. `lib/site.ts` ausfüllen: Name, Hintergrund, Qualifikationen, Kontakt, Anschrift. Leere Felder werden
+   nicht angezeigt.
+2. Die Beispielstimmen in `app/page.tsx` und `app/ergebnisse/page.tsx` durch echte ersetzen (oder löschen).
+   Kennzahlen in `lib/site.ts` nur eintragen, wenn sie belegbar sind.
+3. Kontaktformular verbinden: in Vercel `RESEND_API_KEY`, `CONTACT_FROM` und `CONTACT_TO` setzen
+   (siehe `app/api/kontakt/route.ts`). Ohne diese Werte sagt das Formular, dass nichts gesendet wurde.
+4. Datenschutzerklärung prüfen lassen.
+5. In `lib/site.ts` `vorlage: false` setzen. Damit verschwinden die Hinweise, und Person und Angebot
+   erscheinen in den strukturierten Daten.
+6. Eigene Domain in Vercel verbinden. Canonical, Sitemap und llms.txt übernehmen sie beim nächsten Deploy.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Auffindbarkeit
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `app/robots.ts`, `app/sitemap.ts`, `app/llms.txt/route.ts` entstehen aus `lib/site.ts`.
+- `lib/jsonld.ts`: WebSite, Person, Service, FAQPage, BreadcrumbList. Keine Bewertungen auszeichnen,
+  solange die Stimmen Beispiele sind.
+- Neue Seite: in `seiten` in `lib/site.ts` eintragen, sonst fehlt sie in Sitemap und llms.txt.
