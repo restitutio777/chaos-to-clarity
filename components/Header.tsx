@@ -20,28 +20,28 @@ export function Header() {
       <div className="h-[2px] bg-gradient-to-r from-transparent via-accent/60 to-transparent" />
 
       <nav className="bg-bg/80 backdrop-blur-md border-b border-border/30">
-        <div className="max-w-6xl mx-auto px-6 h-18 flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-6 md:px-10 h-20 md:h-22 flex items-center justify-between">
           {/* Logo */}
-          <Link href="/" className="font-serif text-xl tracking-tight">
+          <Link href="/" className="font-serif text-2xl tracking-tight">
             <span className="text-text">Chaos</span>
-            <span className="text-accent mx-1">zu</span>
+            <span className="text-accent italic mx-1.5">zu</span>
             <span className="text-text">Klarheit</span>
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center gap-8">
+          <div className="hidden lg:flex items-center gap-10">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className="text-sm text-text-muted hover:text-accent transition-colors duration-300"
+                className="nav-link-line text-sm text-text-muted hover:text-accent transition-colors duration-300"
               >
                 {link.label}
               </Link>
             ))}
             <Link
               href="/kontakt"
-              className="text-sm bg-accent text-white px-5 py-2.5 rounded-full transition-all duration-300 hover:shadow-[0_4px_20px_-4px_rgba(184,134,11,0.4)] hover:bg-accent/90"
+              className="btn-shimmer btn-press text-sm bg-accent text-white px-6 py-2.5 rounded-full transition-all duration-300 hover:shadow-[0_6px_24px_-4px_rgba(181,106,92,0.4)] hover:bg-accent/90"
             >
               Erstgespräch buchen
             </Link>
@@ -51,7 +51,9 @@ export function Header() {
           <button
             onClick={() => setIsOpen(!isOpen)}
             className="lg:hidden flex flex-col gap-1.5 p-2"
-            aria-label="Menü öffnen"
+            aria-label={isOpen ? "Menü schließen" : "Menü öffnen"}
+            aria-expanded={isOpen}
+            aria-controls="mobile-menu"
           >
             <span
               className={`w-6 h-0.5 bg-text transition-all duration-300 ${
@@ -72,8 +74,10 @@ export function Header() {
         </div>
       </nav>
 
-      {/* Mobile Menu */}
+      {/* Mobile Menu — geschlossen auch für Tastatur und Screenreader zu */}
       <div
+        id="mobile-menu"
+        inert={!isOpen}
         className={`lg:hidden overflow-hidden transition-all duration-300 bg-bg/95 backdrop-blur-md border-b border-border/30 ${
           isOpen ? "max-h-96" : "max-h-0"
         }`}
@@ -92,7 +96,7 @@ export function Header() {
           <Link
             href="/kontakt"
             onClick={() => setIsOpen(false)}
-            className="text-center bg-accent text-white px-5 py-3 rounded-full transition-all duration-300 hover:shadow-[0_4px_20px_-4px_rgba(184,134,11,0.4)] hover:bg-accent/90 mt-2"
+            className="btn-shimmer btn-press text-center bg-accent text-white px-5 py-3 rounded-full transition-all duration-300 hover:shadow-[0_6px_24px_-4px_rgba(181,106,92,0.4)] hover:bg-accent/90 mt-2"
           >
             Erstgespräch buchen
           </Link>

@@ -4,6 +4,9 @@ import { Section } from "@/components/Section";
 import { FadeIn } from "@/components/FadeIn";
 import { Accordion } from "@/components/Accordion";
 import { ImageDivider } from "@/components/ImageDivider";
+import { JsonLd } from "@/components/JsonLd";
+import { breadcrumb, faqGraph } from "@/lib/jsonld";
+import { faq } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "1:1 Coaching",
@@ -11,32 +14,11 @@ export const metadata: Metadata = {
     "Persönliches 1:1 Coaching für vielbeschäftigte Menschen. Von Überforderung zu Klarheit — in deinem Tempo.",
 };
 
-const faqItems = [
-  {
-    question: "Wie läuft das Erstgespräch ab?",
-    answer:
-      "Das Erstgespräch dauert ca. 30 Minuten und ist kostenlos. Wir lernen uns kennen, du erzählst mir von deiner Situation und wir schauen gemeinsam, ob und wie ich dich unterstützen kann.",
-  },
-  {
-    question: "Wie oft finden die Sessions statt?",
-    answer:
-      "Das kommt auf deine Bedürfnisse an. In der Regel treffen wir uns alle 1–2 Wochen. Den Rhythmus stimmen wir individuell ab.",
-  },
-  {
-    question: "Online oder persönlich?",
-    answer:
-      "Beides ist möglich. Die meisten Klienten schätzen die Flexibilität von Online-Sessions via Zoom. Persönliche Treffen sind nach Absprache ebenfalls möglich.",
-  },
-  {
-    question: "Wie lange dauert ein Coaching-Prozess?",
-    answer:
-      "Ein typischer Prozess dauert 3–6 Monate. Manche Klienten spüren bereits nach den ersten Sessions eine deutliche Veränderung. Es geht nicht um Dauer, sondern um Tiefe.",
-  },
-];
-
 export default function Coaching() {
   return (
     <>
+      <JsonLd data={breadcrumb("/coaching")} />
+      <JsonLd data={faqGraph()} />
       {/* Hero */}
       <section className="pt-36 pb-20 md:pt-44 md:pb-28 bg-bg">
         <div className="max-w-6xl mx-auto px-6">
@@ -48,7 +30,7 @@ export default function Coaching() {
               </p>
             </div>
             <h1 className="font-serif text-4xl md:text-6xl leading-[1.1] tracking-tight mb-6">
-              Dein persönlicher Weg
+              Dein persönlicher Weg{" "}
               <br />
               <span className="italic text-gradient">zu mehr Klarheit.</span>
             </h1>
@@ -62,8 +44,8 @@ export default function Coaching() {
 
       {/* Image divider */}
       <ImageDivider
-        src="/images/beige-texture.jpg"
-        alt="Warme Sandsteintextur"
+        src="/images/ings/christin-hume-hcfwew744z4-unsplash_web.jpg"
+        alt="Frau arbeitet konzentriert am Laptop — Coaching-Arbeit"
         height="sm"
       />
 
@@ -72,7 +54,7 @@ export default function Coaching() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16">
           <FadeIn>
             <div>
-              <h2 className="font-serif text-3xl md:text-4xl leading-tight mb-6">
+              <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl leading-tight tracking-editorial mb-6">
                 Für wen ist das Coaching?
               </h2>
               <p className="text-text-muted leading-relaxed">
@@ -121,7 +103,7 @@ export default function Coaching() {
       <Section>
         <FadeIn>
           <div className="text-center mb-16">
-            <h2 className="font-serif text-3xl md:text-5xl leading-tight">
+            <h2 className="font-serif text-3xl md:text-5xl lg:text-6xl leading-tight tracking-editorial">
               Was dich erwartet
             </h2>
           </div>
@@ -205,7 +187,7 @@ export default function Coaching() {
       <Section muted>
         <FadeIn>
           <div className="max-w-2xl mx-auto text-center">
-            <h2 className="font-serif text-3xl md:text-5xl leading-tight mb-6">
+            <h2 className="font-serif text-3xl md:text-5xl lg:text-6xl leading-tight tracking-editorial mb-6">
               Investition in dich
             </h2>
             <p className="text-text-muted leading-relaxed mb-12">
@@ -254,7 +236,7 @@ export default function Coaching() {
 
               <Link
                 href="/kontakt"
-                className="inline-block w-full text-center bg-accent text-white px-8 py-4 rounded-full text-base transition-all duration-300 hover:shadow-[0_8px_30px_-6px_rgba(184,134,11,0.4)] hover:bg-accent/90"
+                className="btn-shimmer btn-press inline-block w-full text-center bg-accent text-white px-8 py-4.5 rounded-full text-base font-medium transition-all duration-300 hover:shadow-[0_12px_40px_-8px_rgba(181,106,92,0.4)] hover:bg-accent/90"
               >
                 Kostenloses Erstgespräch buchen
               </Link>
@@ -265,8 +247,8 @@ export default function Coaching() {
 
       {/* Image divider */}
       <ImageDivider
-        src="/images/cream-fabric.jpg"
-        alt="Sanfte Stofftextur"
+        src="/images/ings/smiling-creative-businesswoman-going-through-paperwork-talking-her-female-colleague-office_web.jpg"
+        alt="Zwei Frauen im persönlichen Coaching-Gespräch"
         height="sm"
       />
 
@@ -274,10 +256,10 @@ export default function Coaching() {
       <Section>
         <FadeIn>
           <div className="max-w-3xl mx-auto">
-            <h2 className="font-serif text-3xl md:text-4xl leading-tight mb-12 text-center">
+            <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl leading-tight tracking-editorial mb-12 text-center">
               Häufige Fragen
             </h2>
-            <Accordion items={faqItems} />
+            <Accordion items={faq} />
           </div>
         </FadeIn>
       </Section>

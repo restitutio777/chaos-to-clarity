@@ -2,6 +2,11 @@ import { Metadata } from "next";
 import { Section } from "@/components/Section";
 import { FadeIn } from "@/components/FadeIn";
 import { ImageDivider } from "@/components/ImageDivider";
+import { ContactForm } from "@/components/ContactForm";
+import { JsonLd } from "@/components/JsonLd";
+import { VorlageHinweis } from "@/components/VorlageHinweis";
+import { breadcrumb } from "@/lib/jsonld";
+import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Kontakt",
@@ -12,6 +17,7 @@ export const metadata: Metadata = {
 export default function Kontakt() {
   return (
     <>
+      <JsonLd data={breadcrumb("/kontakt")} />
       {/* Hero */}
       <section className="pt-36 pb-20 md:pt-44 md:pb-28 bg-bg">
         <div className="max-w-6xl mx-auto px-6">
@@ -23,13 +29,15 @@ export default function Kontakt() {
               </p>
             </div>
             <h1 className="font-serif text-4xl md:text-6xl leading-[1.1] tracking-tight mb-6">
-              Lass uns
+              Lass uns{" "}
               <br />
               <span className="italic text-gradient">sprechen.</span>
             </h1>
             <p className="text-lg text-text-muted leading-relaxed max-w-2xl">
               Der wichtigste Schritt ist der erste. Schreib mir eine Nachricht
-              oder buche direkt ein kostenloses Erstgespräch.
+              {site.kontakt.buchungslink
+                ? " oder buche direkt ein kostenloses Erstgespräch."
+                : ", und wir vereinbaren ein kostenloses Erstgespräch."}
             </p>
           </div>
         </div>
@@ -37,8 +45,8 @@ export default function Kontakt() {
 
       {/* Image divider */}
       <ImageDivider
-        src="/images/sand-ripples.jpg"
-        alt="Warme Sandtextur — der erste Schritt"
+        src="/images/ings/ashley-batz-betmvwgycly-unsplash_web.jpg"
+        alt="Steinlabyrinth am Meer — der erste Schritt zu Klarheit"
         height="sm"
       />
 
@@ -49,69 +57,11 @@ export default function Kontakt() {
           <FadeIn>
             <div>
               <h2 className="font-serif text-2xl mb-6">Nachricht senden</h2>
-              <form className="space-y-5">
-                <div>
-                  <label
-                    htmlFor="name"
-                    className="block text-sm text-text-muted mb-2"
-                  >
-                    Name
-                  </label>
-                  <input
-                    type="text"
-                    id="name"
-                    name="name"
-                    required
-                    className="w-full px-4 py-3.5 bg-white border border-border rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent/40 transition-all duration-300 placeholder:text-text-muted/40"
-                    placeholder="Dein vollständiger Name"
-                  />
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="email"
-                    className="block text-sm text-text-muted mb-2"
-                  >
-                    E-Mail
-                  </label>
-                  <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    required
-                    className="w-full px-4 py-3.5 bg-white border border-border rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent/40 transition-all duration-300 placeholder:text-text-muted/40"
-                    placeholder="deine@email.de"
-                  />
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="message"
-                    className="block text-sm text-text-muted mb-2"
-                  >
-                    Nachricht
-                  </label>
-                  <textarea
-                    id="message"
-                    name="message"
-                    rows={5}
-                    required
-                    className="w-full px-4 py-3.5 bg-white border border-border rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent/40 transition-all duration-300 resize-none placeholder:text-text-muted/40"
-                    placeholder="Erzähl mir kurz, was dich gerade beschäftigt und was du dir vom Coaching erhoffst..."
-                  />
-                </div>
-
-                <button
-                  type="submit"
-                  className="w-full bg-accent text-white px-8 py-4 rounded-full text-base transition-all duration-300 hover:shadow-[0_8px_30px_-6px_rgba(184,134,11,0.4)] hover:bg-accent/90"
-                >
-                  Nachricht senden
-                </button>
-
-                <p className="text-xs text-text-muted/60 text-center">
-                  Ich melde mich innerhalb von 24 Stunden bei dir.
-                </p>
-              </form>
+              <VorlageHinweis className="mb-6">
+                Diese Seite ist eine Vorlage. Das Formular ist noch nicht mit
+                einem Postfach verbunden.
+              </VorlageHinweis>
+              <ContactForm email={site.kontakt.email} />
             </div>
           </FadeIn>
 
@@ -119,43 +69,29 @@ export default function Kontakt() {
           <FadeIn delay={200}>
             <div>
               <h2 className="font-serif text-2xl mb-6">
-                Oder direkt ein Gespräch buchen
+                So läuft das Erstgespräch ab
               </h2>
               <p className="text-text-muted leading-relaxed mb-8">
-                Du möchtest nicht warten? Buche dir direkt einen Termin für ein
-                kostenloses, 30-minütiges Erstgespräch.
+                Das Gespräch ist kostenlos und dauert ca. 30 Minuten, online
+                oder nach Absprache persönlich. Du erzählst mir von deiner
+                Situation, und wir schauen gemeinsam, ob und wie ich dich
+                unterstützen kann.
               </p>
-
-              {/* Booking placeholder */}
-              <div className="bg-white border border-border rounded-2xl p-10 text-center mb-10 relative overflow-hidden">
-                <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-accent/30 to-transparent" />
-                <div className="w-14 h-14 mx-auto mb-5 rounded-full bg-accent/10 flex items-center justify-center border border-accent/15">
-                  <svg
-                    className="w-6 h-6 text-accent"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                    strokeWidth={1.5}
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5"
-                    />
-                  </svg>
-                </div>
-                <p className="text-sm text-text-muted mb-2">
-                  Hier wird dein Buchungskalender eingebettet
-                </p>
-                <p className="text-xs text-text-muted/40">
-                  (Calendly, Cal.com oder ähnlich)
-                </p>
-              </div>
+              {site.kontakt.buchungslink && (
+                <a
+                  href={site.kontakt.buchungslink}
+                  className="btn-press inline-block border border-accent/30 text-accent px-8 py-4 rounded-full text-base mb-10 hover:bg-accent/5 transition-all duration-300"
+                >
+                  Termin direkt buchen
+                </a>
+              )}
 
               {/* Contact details */}
+              {(site.kontakt.email || site.kontakt.standort) && (
               <div className="space-y-5">
                 <h3 className="font-serif text-lg">Kontaktdaten</h3>
                 <div className="space-y-4">
+                  {site.kontakt.email && (
                   <div className="flex gap-4 items-center group">
                     <div className="w-10 h-10 rounded-full bg-accent/10 flex items-center justify-center shrink-0 border border-accent/15 group-hover:bg-accent/15 transition-colors duration-300">
                       <svg
@@ -172,10 +108,12 @@ export default function Kontakt() {
                         />
                       </svg>
                     </div>
-                    <span className="text-sm text-text-muted">
-                      hallo@chaos-zu-klarheit.de
-                    </span>
+                    <a href={`mailto:${site.kontakt.email}`} className="text-sm text-text-muted hover:text-accent">
+                      {site.kontakt.email}
+                    </a>
                   </div>
+                  )}
+                  {site.kontakt.standort && (
                   <div className="flex gap-4 items-center group">
                     <div className="w-10 h-10 rounded-full bg-accent/10 flex items-center justify-center shrink-0 border border-accent/15 group-hover:bg-accent/15 transition-colors duration-300">
                       <svg
@@ -198,11 +136,13 @@ export default function Kontakt() {
                       </svg>
                     </div>
                     <span className="text-sm text-text-muted">
-                      [Dein Standort], Deutschland / Österreich / Schweiz
+                      {site.kontakt.standort}
                     </span>
                   </div>
+                  )}
                 </div>
               </div>
+              )}
             </div>
           </FadeIn>
         </div>

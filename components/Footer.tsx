@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { site } from "@/lib/site";
 
 const footerLinks = [
   {
@@ -21,11 +22,14 @@ const footerLinks = [
 
 export function Footer() {
   return (
-    <footer className="bg-dark text-white/80 relative">
-      {/* Decorative top line */}
-      <div className="h-px bg-gradient-to-r from-transparent via-accent-soft/20 to-transparent" />
+    <footer className="dark-atmospheric text-white/80 relative">
+      {/* Warm edge vignette for depth */}
+      <div className="absolute inset-0 bg-radial-[ellipse_at_center] from-transparent via-transparent to-black/15 pointer-events-none" />
 
-      <div className="max-w-6xl mx-auto px-6 py-20">
+      {/* Decorative top line */}
+      <div className="h-px bg-gradient-to-r from-transparent via-accent-soft/25 to-transparent" />
+
+      <div className="max-w-6xl mx-auto px-6 py-20 relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12">
           {/* Brand — spans 2 columns */}
           <div className="md:col-span-2">
@@ -65,12 +69,14 @@ export function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-16 pt-8 border-t border-white/5 flex flex-col sm:flex-row justify-between items-center gap-4 text-sm text-white/25">
+        <div className="mt-16 pt-8 border-t border-white/5 flex flex-col sm:flex-row justify-between items-center gap-4 text-sm text-white/50">
           <p>
             &copy; {new Date().getFullYear()} Von Chaos zu Klarheit
           </p>
-          <p className="text-white/15">
-            Coaching für Klarheit & Einfachheit
+          <p className={site.vorlage ? "text-white/60" : "text-white/40"}>
+            {site.vorlage
+              ? "Vorlage für Coaches: Stimmen und Angebot sind Beispiele"
+              : "Coaching für Klarheit & Einfachheit"}
           </p>
         </div>
       </div>

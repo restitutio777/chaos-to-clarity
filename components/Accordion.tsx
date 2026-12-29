@@ -13,6 +13,8 @@ function AccordionItem({ question, answer }: AccordionItemProps) {
   return (
     <div className="border-b border-border last:border-0">
       <button
+        type="button"
+        aria-expanded={open}
         onClick={() => setOpen(!open)}
         className="w-full flex items-center justify-between py-5 text-left group"
       >

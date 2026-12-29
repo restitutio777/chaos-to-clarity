@@ -1,7 +1,9 @@
 import { Metadata } from "next";
+import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Datenschutzerklärung",
+  robots: { index: false, follow: true },
 };
 
 export default function Datenschutz() {
@@ -33,13 +35,17 @@ export default function Datenschutz() {
               Verantwortlich für die Datenverarbeitung auf dieser Website ist:
               <br />
               <br />
-              [Dein vollständiger Name]
-              <br />
-              [Straße und Hausnummer]
-              <br />
-              [PLZ Ort]
-              <br />
-              E-Mail: hallo@chaos-zu-klarheit.de
+              {site.coach.name && site.impressum.anschrift.length > 0 ? (
+                <span className="whitespace-pre-line">
+                  {[
+                    site.coach.name,
+                    ...site.impressum.anschrift,
+                    `E-Mail: ${site.kontakt.email}`,
+                  ].join("\n")}
+                </span>
+              ) : (
+                "Diese Website ist eine Vorlage. Vor dem Start steht hier der Anbieter mit Anschrift und E-Mail-Adresse."
+              )}
             </p>
           </div>
 
@@ -80,13 +86,12 @@ export default function Datenschutz() {
             </p>
           </div>
 
-          <div className="pt-4 border-t border-border">
-            <p className="text-xs text-text-muted/60">
-              Hinweis: Dies ist ein Platzhalter. Bitte lasse deine
-              Datenschutzerklärung von einem Rechtsanwalt erstellen oder nutze
-              einen Generator wie e-recht24.de.
+          {site.vorlage && (
+            <p className="pt-4 border-t border-border">
+              Diese Datenschutzerklärung ist ein Mustertext und muss vor dem
+              Start geprüft und ergänzt werden.
             </p>
-          </div>
+          )}
         </div>
       </div>
     </section>
